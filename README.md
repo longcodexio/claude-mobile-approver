@@ -109,7 +109,7 @@ docker restart ntfy
 
 ```bash
 # Clone repository
-git clone https://github.com/zenyrahq/claude-mobile-approver.git
+git clone https://github.com/longcodexio/claude-mobile-approver.git
 cd claude-mobile-approver
 
 # Upload to server

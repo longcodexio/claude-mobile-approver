@@ -98,7 +98,7 @@ docker restart ntfy
 
 ```bash
 # リポジトリをクローン
-git clone https://github.com/zenyrahq/claude-mobile-approver.git
+git clone https://github.com/longcodexio/claude-mobile-approver.git
 cd claude-mobile-approver
 
 # サーバーにアップロード
