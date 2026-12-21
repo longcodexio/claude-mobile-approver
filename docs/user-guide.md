@@ -1,168 +1,168 @@
-# Claude Mobile Approver - 同事配置指南
+# Claude Mobile Approver - Team Member Setup Guide
 
-使用本指南在你的设备上配置 Claude Code 移动审批功能。
+Use this guide to set up mobile approval for Claude Code on your own devices.
 
-## 功能说明
+## What it does
 
-- 当 Claude Code 需要权限时，手机会收到推送通知
-- 在手机上一键批准或拒绝
-- 任何有网络的地方都可以使用
-
----
-
-## 前置条件
-
-开始之前，请向管理员获取以下信息：
-- **服务器地址**: `http://<服务器地址>:2586`
-- **你的用户名**: （例如：`wang`）
-- **你的密码**: （例如：`Wang@2026`）
-- **你的 Topic**: （例如：`claude-approve-wang`）
+- When Claude Code needs permission, your phone gets a push notification
+- Approve or deny with one tap on your phone
+- Works anywhere you have a network connection
 
 ---
 
-## 向管理员确认的信息
+## Prerequisites
 
-配置前，请先联系管理员获取以下信息，并填写在此处方便后续配置：
+Before you start, get the following from your administrator:
+- **Server address**: `http://<server-address>:2586`
+- **Your username**: (for example `alice`)
+- **Your password**: (for example `Alice@2026`)
+- **Your topic**: (for example `claude-approve-alice`)
 
-| 信息项 | 说明 | 你的值 |
+---
+
+## Information to confirm with your administrator
+
+Ask your administrator for these values and note them here for the steps below:
+
+| Item | Description | Your value |
 |-------|------|-------|
-| 服务器地址 | ntfy 服务器 IP 或域名 | `________________` |
-| 用户名 | 你的登录账号 | `________________` |
-| 密码 | 你的登录密码 | `________________` |
-| Topic | 消息频道名称 | `claude-approve-__________` |
+| Server address | ntfy server IP or domain | `________________` |
+| Username | Your login name | `________________` |
+| Password | Your login password | `________________` |
+| Topic | Notification channel name | `claude-approve-__________` |
 
-**示例**（请替换为你自己的值）：
+**Example** (replace with your own values):
 ```
-服务器地址: your-server.example.com
-用户名: wang
-密码: YourPassword123
-Topic: claude-approve-wang
+Server address: your-server.example.com
+Username: alice
+Password: YourPassword123
+Topic: claude-approve-alice
 ```
 
 ---
 
-## 第一步：在手机上安装 ntfy App
+## Step 1: Install the ntfy app on your phone
 
-### iOS 用户
-1. 打开 **App Store**
-2. 搜索 **"ntfy"**
-3. 安装由 Philipp C. Heckel 开发的应用
+### iOS
+1. Open the **App Store**
+2. Search for **"ntfy"**
+3. Install the app by Philipp C. Heckel
 
-### Android 用户
-1. 打开 **Play 商店** 或 **F-Droid**
-2. 搜索 **"ntfy"**
-3. 安装应用
-
----
-
-## 第二步：配置 ntfy App
-
-### 2.1 添加服务器
-
-1. 打开 **ntfy** 应用
-2. 进入 **Settings**（设置/齿轮图标）
-3. 点击 **Add server**（添加服务器）
-4. 输入：
-   - **Base URL**: `http://<服务器地址>:2586`
-5. 点击 **Save**（保存）
-
-### 2.2 登录账号
-
-1. 点击刚添加的服务器
-2. 输入你的凭据：
-   - **Username**: （你的用户名，例如 `wang`）
-   - **Password**: （你的密码）
-3. 点击 **Login**（登录）
-
-### 2.3 订阅 Topic
-
-1. 在主界面点击 **+** 或 **Subscribe**
-2. 输入：
-   - **Topic**: （你的 topic，例如 `claude-approve-wang`）
-3. **重要**：开启 **Instant delivery** 选项
-4. 点击 **Subscribe**
-
-### 2.4 开启通知权限（iOS）
-
-1. 进入 **设置** → **通知** → **ntfy**
-2. 开启 **允许通知**
-3. 开启 **锁屏**、**通知中心**、**横幅**
-4. 开启 **声音**
-
-### 2.5 关闭电池优化（Android）
-
-1. 进入 **设置** → **应用** → **ntfy** → **电池**
-2. 选择 **无限制**
-3. 进入 **设置** → **应用** → **ntfy** → **电池** → **应用电池优化**
-4. 为 ntfy 选择 **不优化**
+### Android
+1. Open the **Play Store** or **F-Droid**
+2. Search for **"ntfy"**
+3. Install the app
 
 ---
 
-## 第三步：配置你的电脑
+## Step 2: Configure the ntfy app
 
-### 3.1 创建 Hook 脚本
+### 2.1 Add the server
 
-创建目录：
+1. Open the **ntfy** app
+2. Go to **Settings** (gear icon)
+3. Tap **Add server**
+4. Enter:
+   - **Base URL**: `http://<server-address>:2586`
+5. Tap **Save**
+
+### 2.2 Log in
+
+1. Tap the server you just added
+2. Enter your credentials:
+   - **Username**: (your username, for example `alice`)
+   - **Password**: (your password)
+3. Tap **Login**
+
+### 2.3 Subscribe to your topic
+
+1. On the main screen, tap **+** or **Subscribe**
+2. Enter:
+   - **Topic**: (your topic, for example `claude-approve-alice`)
+3. **Important**: turn on **Instant delivery**
+4. Tap **Subscribe**
+
+### 2.4 Allow notifications (iOS)
+
+1. Go to **Settings** → **Notifications** → **ntfy**
+2. Turn on **Allow Notifications**
+3. Turn on **Lock Screen**, **Notification Center**, and **Banners**
+4. Turn on **Sounds**
+
+### 2.5 Turn off battery optimization (Android)
+
+1. Go to **Settings** → **Apps** → **ntfy** → **Battery**
+2. Choose **Unrestricted**
+3. Go to **Settings** → **Apps** → **ntfy** → **Battery** → **Battery optimization**
+4. Set ntfy to **Don't optimize**
+
+---
+
+## Step 3: Configure your computer
+
+### 3.1 Create the hook script
+
+Create the directory:
 ```bash
 mkdir -p ~/.claude/scripts
 ```
 
-创建文件 `~/.claude/scripts/ntfy-notify.sh`，内容如下：
+Create `~/.claude/scripts/ntfy-notify.sh` with the following content:
 
 ```bash
 #!/bin/bash
-# Claude Code 远程审批脚本
-# 重要：请将下面的值替换为你自己的凭据！
+# Claude Code remote approval script
+# Important: replace the values below with your own credentials!
 
-NTFY_SERVER="http://<服务器地址>:2586"
-APPROVAL_SERVER="http://<服务器地址>:2587"
-NTFY_USER="你的用户名"                    # <-- 替换为你的用户名
-NTFY_PASS="你的密码"                      # <-- 替换为你的密码
-NTFY_TOPIC="claude-approve-你的用户名"    # <-- 替换为你的 topic
+NTFY_SERVER="http://<server-address>:2586"
+APPROVAL_SERVER="http://<server-address>:2587"
+NTFY_USER="your-username"                 # <-- replace with your username
+NTFY_PASS="your-password"                 # <-- replace with your password
+NTFY_TOPIC="claude-approve-your-username" # <-- replace with your topic
 
-# 生成唯一会话 ID
+# Generate a unique session ID
 SESSION_ID="sess-$(date +%s)-$$"
 
-# 从标准输入读取 hook 输入
+# Read the hook input from stdin
 INPUT=$(cat)
 
-# 提取工具信息
+# Extract tool information
 TOOL_NAME=$(echo "$INPUT" | jq -r '.tool_name // "unknown"')
 TOOL_INPUT=$(echo "$INPUT" | jq -c '.tool_input // {}')
 SUGGESTIONS=$(echo "$INPUT" | jq -c '.permission_suggestions // []')
 
-# 根据工具类型构建描述
+# Build a description based on the tool type
 case "$TOOL_NAME" in
     Bash)
         CMD=$(echo "$TOOL_INPUT" | jq -r '.command // ""')
-        DESC="执行命令: $(echo "$CMD" | cut -c1-50)"
+        DESC="Run command: $(echo "$CMD" | cut -c1-50)"
         ;;
     Edit)
         FILE=$(echo "$TOOL_INPUT" | jq -r '.file_path // ""')
-        DESC="编辑文件: $FILE"
+        DESC="Edit file: $FILE"
         ;;
     Write)
         FILE=$(echo "$TOOL_INPUT" | jq -r '.file_path // ""')
-        DESC="写入文件: $FILE"
+        DESC="Write file: $FILE"
         ;;
     Read)
         FILE=$(echo "$TOOL_INPUT" | jq -r '.file_path // ""')
-        DESC="读取文件: $FILE"
+        DESC="Read file: $FILE"
         ;;
     Glob)
         PATTERN=$(echo "$TOOL_INPUT" | jq -r '.pattern // ""')
-        DESC="查找文件: $PATTERN"
+        DESC="Find files: $PATTERN"
         ;;
     Grep)
         PATTERN=$(echo "$TOOL_INPUT" | jq -r '.pattern // ""')
-        DESC="搜索内容: $PATTERN"
+        DESC="Search content: $PATTERN"
         ;;
     *)
-        DESC="工具: $TOOL_NAME"
+        DESC="Tool: $TOOL_NAME"
         ;;
 esac
 
-# 创建审批请求
+# Create the approval request
 curl -s -X POST "$APPROVAL_SERVER/request/$SESSION_ID" \
     -H "Content-Type: application/json" \
     -d "{
@@ -172,19 +172,19 @@ curl -s -X POST "$APPROVAL_SERVER/request/$SESSION_ID" \
         \"suggestions\": $SUGGESTIONS
     }" > /dev/null 2>&1
 
-# 构建审批 URL
+# Build the approval URL
 APPROVAL_URL="$APPROVAL_SERVER/$SESSION_ID"
 
-# 发送通知
+# Send the notification
 curl -s -u "$NTFY_USER:$NTFY_PASS" \
     -H "Title: 🤖 $DESC" \
     -H "Priority: high" \
     -H "Tags: claude" \
     -H "Click: $APPROVAL_URL" \
-    -d "工具: $TOOL_NAME" \
+    -d "Tool: $TOOL_NAME" \
     "$NTFY_SERVER/$NTFY_TOPIC" > /dev/null 2>&1
 
-# 轮询等待审批结果（最长 5 分钟）
+# Poll for the decision (up to 5 minutes)
 MAX_WAIT=300
 WAITED=0
 
@@ -207,7 +207,7 @@ while [ $WAITED -lt $MAX_WAIT ]; do
             jq -n '{
                 hookSpecificOutput: {
                     hookEventName: "PermissionRequest",
-                    decision: { behavior: "deny", message: "已通过手机拒绝" }
+                    decision: { behavior: "deny", message: "Denied from phone" }
                 }
             }'
             exit 0
@@ -218,7 +218,7 @@ while [ $WAITED -lt $MAX_WAIT ]; do
     WAITED=$((WAITED + 2))
 done
 
-# 超时 - 默认允许（如需更安全可改为 deny）
+# Timeout - allow by default (change to deny for stricter security)
 jq -n '{
     hookSpecificOutput: {
         hookEventName: "PermissionRequest",
@@ -228,12 +228,12 @@ jq -n '{
 exit 0
 ```
 
-**重要**：请替换脚本中的以下值：
-- `你的用户名` → 你的实际用户名
-- `你的密码` → 你的实际密码
-- `claude-approve-你的用户名` → 你的实际 topic
+**Important**: replace these values in the script:
+- `your-username` → your actual username
+- `your-password` → your actual password
+- `claude-approve-your-username` → your actual topic
 
-### 3.2 添加执行权限
+### 3.2 Make it executable
 
 ```bash
 chmod +x ~/.claude/scripts/ntfy-notify.sh
@@ -241,9 +241,9 @@ chmod +x ~/.claude/scripts/ntfy-notify.sh
 
 ---
 
-## 第四步：配置 Claude Code
+## Step 4: Configure Claude Code
 
-编辑 `~/.claude/settings.json`，添加 hooks 配置：
+Edit `~/.claude/settings.json` and add the hooks configuration:
 
 ```json
 {
@@ -263,68 +263,68 @@ chmod +x ~/.claude/scripts/ntfy-notify.sh
 }
 ```
 
-如果文件已存在，将 `hooks` 部分合并到现有配置中。
+If the file already exists, merge the `hooks` section into your existing settings.
 
 ---
 
-## 第五步：测试
+## Step 5: Test
 
-### 5.1 测试推送通知
+### 5.1 Test push notifications
 
-请管理员发送测试通知，或自行运行：
+Ask your administrator to send a test notification, or run:
 
 ```bash
-curl -u "你的用户名:你的密码" \
-  -H "Title: 📱 测试" \
+curl -u "your-username:your-password" \
+  -H "Title: 📱 Test" \
   -H "Priority: high" \
-  -d "这是一条测试消息" \
-  "http://<服务器地址>:2586/claude-approve-你的用户名"
+  -d "This is a test message" \
+  "http://<server-address>:2586/claude-approve-your-username"
 ```
 
-手机应该收到推送通知。
+Your phone should receive the notification.
 
-### 5.2 测试完整流程
+### 5.2 Test the full flow
 
-1. 启动 Claude Code
-2. 触发一个权限请求（例如让 Claude 执行一个 bash 命令）
-3. 手机收到推送通知
-4. 点击通知打开审批页面
-5. 点击 **Approve** 或 **Deny**
-6. Claude Code 根据你的决定继续执行或停止
+1. Start Claude Code
+2. Trigger a permission request (for example, ask Claude to run a bash command)
+3. Your phone receives a push notification
+4. Tap the notification to open the approval page
+5. Tap **Approve** or **Deny**
+6. Claude Code continues or stops based on your decision
 
 ---
 
-## 快速参考
+## Quick reference
 
-| 项目 | 值 |
+| Item | Value |
 |-----|-----|
-| ntfy 服务器 | `http://<服务器地址>:2586` |
-| 审批服务器 | `http://<服务器地址>:2587` |
-| 你的用户名 | _（向管理员获取）_ |
-| 你的密码 | _（向管理员获取）_ |
-| 你的 Topic | `claude-approve-<用户名>` |
+| ntfy server | `http://<server-address>:2586` |
+| Approval server | `http://<server-address>:2587` |
+| Your username | _(from your administrator)_ |
+| Your password | _(from your administrator)_ |
+| Your topic | `claude-approve-<username>` |
 
 ---
 
-## 故障排查
+## Troubleshooting
 
-### 手机收不到推送通知
-1. 检查 ntfy app 是否已登录
-2. 检查是否已订阅 topic
-3. 确保订阅设置中开启了 **Instant delivery**
-4. 检查 iOS/Android 系统通知权限
+### No push notifications on the phone
+1. Check that you are logged in to the ntfy app
+2. Check that you subscribed to your topic
+3. Make sure **Instant delivery** is on for the subscription
+4. Check the iOS/Android notification permissions
 
-### 审批不生效
-1. 检查审批服务器状态：`curl http://<服务器地址>:2587/health`
-2. 检查 hook 脚本是否有执行权限：`ls -la ~/.claude/scripts/ntfy-notify.sh`
-3. 检查 Claude Code settings.json 配置是否正确
+### Approvals have no effect
+1. Check the approval server: `curl http://<server-address>:2587/health`
+2. Check that the hook script is executable: `ls -la ~/.claude/scripts/ntfy-notify.sh`
+3. Check your Claude Code settings.json
 
-### 超时错误
-- 默认超时时间为 5 分钟
-- 请在超时前完成审批操作
+### Timeout errors
+- The default timeout is 5 minutes
+- Approve or deny before it expires
 
 ---
 
-## 需要帮助？
+## Need help?
 
-如有问题，请联系管理员。
+Contact your administrator.

@@ -1,6 +1,6 @@
 # Claude Mobile Approver
 
-[English](README_EN.md) | [中文](README_CN.md) | [日本語](README_JP.md)
+[English](README.md) | 日本語
 
 <p align="center">
   <strong>📱 スマホでClaude Code / Kiro CLIの権限リクエストを承認</strong>

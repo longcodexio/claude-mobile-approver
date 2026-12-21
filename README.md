@@ -1,7 +1,7 @@
 # Claude Mobile Approver
 
 <p align="center">
-  <a href="README_CN.md">中文</a> |
+  English |
   <a href="README_JP.md">日本語</a>
 </p>
 
@@ -35,7 +35,6 @@
 ## 📸 Screenshots
 
 <p align="center">
-  <img src="docs/images/notification.jpg" alt="Push Notification" width="200">
   <img src="docs/images/approve.jpg" alt="Approval Page" width="200">
   <img src="docs/images/approved.jpg" alt="Approved" width="200">
 </p>
@@ -71,16 +70,20 @@ sequenceDiagram
 
 ### 1. Server Deployment
 
+> **⚠️ Important for iOS**: iOS requires HTTPS for Web Push notifications. You have two options:
+> - **Option A (Recommended)**: Use your own domain with SSL certificate
+> - **Option B (Quick Start)**: Use Cloudflare Tunnel (free, but URL changes on restart)
+
 ```bash
 # Create directories
 mkdir -p /opt/ntfy/config /opt/ntfy/cache /opt/claude-approver/approvals
 
 # Create ntfy config
 cat > /opt/ntfy/config/server.yml << 'EOF'
-base-url: http://YOUR_SERVER_IP:2586
+base-url: https://YOUR_DOMAIN.com
 auth-file: /etc/ntfy/user.db
 auth-default-access: deny-all
-upstream-base-url: "https://ntfy.sh"
+upstream-base-url: "https://YOUR_DOMAIN.com"
 EOF
 
 # Start ntfy
@@ -103,6 +106,19 @@ docker exec ntfy ntfy webpush keys
 
 # Restart ntfy to apply Web Push config
 docker restart ntfy
+```
+
+#### Option B: Cloudflare Tunnel (No Domain Required)
+
+```bash
+# Install cloudflared
+curl -L -o cloudflared.deb https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64.deb
+dpkg -i cloudflared.deb
+
+# Start tunnel (will output a HTTPS URL)
+cloudflared tunnel --url http://localhost:2586
+
+# Update ntfy config with the tunnel URL and restart
 ```
 
 ### 2. Deploy Approval Service
@@ -172,7 +188,7 @@ Then in Kiro CLI, switch to the agent:
 ### 5. Mobile App Setup
 
 1. Install **ntfy** from App Store (iOS) or Play Store (Android)
-2. Add server: `http://YOUR_SERVER_IP:2586`
+2. Add server: `https://YOUR_DOMAIN.com` (must be HTTPS for iOS)
 3. Login with your credentials
 4. Subscribe to topics:
    - `claude-approve` (for Claude Code)

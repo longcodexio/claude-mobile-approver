@@ -1,68 +1,74 @@
-# Claude Mobile Approver - 服务器配置指南
+# Claude Mobile Approver - Server Setup Guide
 
-Claude Mobile Approver 推送通知系统的服务端配置文档。
+Server-side setup for the Claude Mobile Approver push-notification system.
 
-## 前置条件
+## Prerequisites
 
-- 已安装 Docker 的 Linux 服务器
-- 开放 2586 和 2587 端口
+- A Linux server with Docker installed
+- Ports 2586 and 2587 open
+- **iOS users**: HTTPS is required (a domain with SSL, or Cloudflare Tunnel)
 
-## 1. 部署 ntfy 服务器
+## 1. Deploy the ntfy server
 
-### 创建目录
+### Create directories
 
 ```bash
 mkdir -p /opt/ntfy/cache /opt/ntfy/config
 ```
 
-### 创建配置文件
+### Create the configuration file
 
 ```bash
 cat > /opt/ntfy/config/server.yml << 'EOF'
-# Ntfy 服务器配置
-base-url: http://YOUR_SERVER_IP:2586
+# ntfy server configuration
+base-url: https://YOUR_DOMAIN.com
 behind-proxy: false
 
-# 认证设置
+# Authentication
 auth-file: /etc/ntfy/user.db
 auth-default-access: deny-all
 enable-signup: false
 
-# 速率限制
+# Rate limits
 visitor-request-limit-burst: 100
 visitor-request-limit-replenish: 1s
 visitor-message-daily-limit: 0
 
-# 缓存
+# Cache
 cache-file: /var/cache/ntfy/cache.db
 cache-duration: 12h
 
-# 启用 iOS/Android 推送通知（通过 ntfy.sh 中转）
-upstream-base-url: "https://ntfy.sh"
+# Enable iOS/Android push notifications
+upstream-base-url: "https://YOUR_DOMAIN.com"
 EOF
 ```
 
-### 生成 Web Push 密钥（iOS 推送必需）
+> **⚠️ iOS push requires HTTPS**
+> Web Push on iOS 16.4+ only works over HTTPS. You have two options:
+> - **Option A (recommended)**: your own domain with a Let's Encrypt SSL certificate
+> - **Option B (quick)**: Cloudflare Tunnel (free, but the URL changes on restart)
 
-iOS 设备需要 Web Push 配置才能接收即时推送通知：
+### Generate Web Push keys (required for iOS)
+
+iOS devices need Web Push configured to receive instant notifications:
 
 ```bash
-# 生成 Web Push 密钥对
+# Generate a Web Push key pair
 docker exec ntfy ntfy webpush keys
 ```
 
-输出示例：
+Example output:
 ```
 web-push-public-key: BKy5v-xxx...
 web-push-private-key: QF1wNZxxx...
 ```
 
-将生成的密钥添加到 `/opt/ntfy/config/server.yml`：
+Add the generated keys to `/opt/ntfy/config/server.yml`:
 
 ```bash
 cat >> /opt/ntfy/config/server.yml << 'EOF'
 
-# Web Push 配置（iOS 推送必需）
+# Web Push (required for iOS)
 web-push-public-key: YOUR_PUBLIC_KEY
 web-push-private-key: YOUR_PRIVATE_KEY
 web-push-file: /var/cache/ntfy/webpush.db
@@ -70,12 +76,12 @@ web-push-email-address: your-email@example.com
 EOF
 ```
 
-**⚠️ 重要**：添加 Web Push 配置后需要重启 ntfy：
+**⚠️ Important**: restart ntfy after adding the Web Push settings:
 ```bash
 cd /opt/ntfy && docker compose restart
 ```
 
-### 创建 docker-compose.yml
+### Create docker-compose.yml
 
 ```bash
 cat > /opt/ntfy/docker-compose.yml << 'EOF'
@@ -92,32 +98,32 @@ services:
 EOF
 ```
 
-### 启动 ntfy
+### Start ntfy
 
 ```bash
 cd /opt/ntfy && docker compose up -d
 ```
 
-### 创建管理员用户
+### Create the admin user
 
 ```bash
 docker exec -it ntfy ntfy user add --role=admin claude
-# 根据提示输入密码
+# Enter a password when prompted
 ```
 
-## 2. 部署审批服务器
+## 2. Deploy the approval server
 
-### 创建目录
+### Create directories
 
 ```bash
 mkdir -p /opt/claude-approver/approvals
 ```
 
-### 上传 app.py
+### Upload app.py
 
-从仓库下载 `app.py` 并上传到 `/opt/claude-approver/`。
+Download `app.py` from this repository and upload it to `/opt/claude-approver/`.
 
-### 创建启动脚本
+### Create a start script
 
 ```bash
 cat > /opt/claude-approver/start.sh << 'EOF'
@@ -131,75 +137,75 @@ EOF
 chmod +x /opt/claude-approver/start.sh
 ```
 
-### 启动审批服务器
+### Start the approval server
 
 ```bash
 /opt/claude-approver/start.sh
 ```
 
-## 3. 添加新用户
+## 3. Add users
 
-为每位同事创建独立用户和 topic：
+Create a separate user and topic for each team member:
 
 ```bash
-# 创建用户
-docker exec -it ntfy ntfy user add --role=user <用户名>
-# 根据提示输入密码
+# Create the user
+docker exec -it ntfy ntfy user add --role=user <username>
+# Enter a password when prompted
 
-# 授权访问专属 topic
-docker exec ntfy ntfy access <用户名> claude-approve-<用户名> rw
+# Grant access to the user's own topic
+docker exec ntfy ntfy access <username> claude-approve-<username> rw
 ```
 
-示例：
+Example:
 ```bash
-# 创建用户 wang
-docker exec -it ntfy ntfy user add --role=user wang
-# 输入密码：Wang@2026
+# Create user alice
+docker exec -it ntfy ntfy user add --role=user alice
+# Enter a password, for example: Alice@2026
 
-# 授权 topic
-docker exec ntfy ntfy access wang claude-approve-wang rw
+# Grant the topic
+docker exec ntfy ntfy access alice claude-approve-alice rw
 ```
 
-### 验证用户
+### Verify users
 
 ```bash
-# 查看用户列表
+# List users
 docker exec ntfy ntfy user list
 
-# 查看权限列表
+# List access rules
 docker exec ntfy ntfy access list
 ```
 
-## 4. 服务器地址
+## 4. Server addresses
 
-| 服务 | 地址 |
+| Service | Address |
 |-----|------|
-| ntfy 服务器 | `http://YOUR_SERVER_IP:2586` |
-| 审批服务器 | `http://YOUR_SERVER_IP:2587` |
+| ntfy server | `http://YOUR_SERVER_IP:2586` |
+| Approval server | `http://YOUR_SERVER_IP:2587` |
 
-## 5. 故障排查
+## 5. Troubleshooting
 
-### 查看 ntfy 日志
+### ntfy logs
 ```bash
 docker logs -f ntfy
 ```
 
-### 查看审批服务器日志
+### Approval server logs
 ```bash
 tail -f /var/log/claude-approver.log
 ```
 
-### 重启服务
+### Restart services
 ```bash
-# 重启 ntfy
+# Restart ntfy
 cd /opt/ntfy && docker compose restart
 
-# 重启审批服务器
+# Restart the approval server
 pkill -f "python3 app.py"
 /opt/claude-approver/start.sh
 ```
 
-### 健康检查
+### Health checks
 ```bash
 curl http://localhost:2586/health
 curl http://localhost:2587/health
